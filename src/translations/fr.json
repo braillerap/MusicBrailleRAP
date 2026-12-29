@@ -31,6 +31,7 @@
     "input.preview":"Aperçu",
     "input.text_aria":"zone de saisie du texte pour transcription", 
     "input.loadfile":"Ouvrir un fichier MusicXML", 
+    "input.import_failed":"Impossible d’importer la partition. Vérifiez que le fichier MusicXML est valide et que l’archive contient la partition indiquée dans son manifeste.",
 
     "print_button_prec":"Page précédente",
     "print_button_next":"Page suivante",
