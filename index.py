@@ -10,6 +10,7 @@ import music21
 import zipfile
 
 from tkinter import Tk, filedialog
+from mxl import read_mxl_score
 
 class SerialStatus :
     Ready = 0
@@ -73,20 +74,15 @@ def get_file_dialog():
     fname = filedialog.askopenfilename(initialdir = "./",title = "Select file",filetypes = (("musicXML","*.mxl"),("all files","*.*")))
     print (fname)
     root.destroy()
+    if not fname:
+        return None
     
     linel = int (app_options['nbcol'])-1
     
-    c = None
-
-    if zipfile.is_zipfile (fname):
-        with zipfile.ZipFile(fname, mode='r') as archive:
-            with archive.open ('score.xml') as score:
-                print ("trying to open a msz")
-                data = score.read()
-                c = music21.converter.parseData(data)
-    else:        
-        print ("trying to open a xml")
-        c = music21.converter.parse (fname)
+    if zipfile.is_zipfile(fname):
+        c = music21.converter.parseData(read_mxl_score(fname))
+    else:
+        c = music21.converter.parse(fname)
     
     bu = music21.braille.translate.objectToBraille (c, maxLineLength=linel, showHeading=True)
     

@@ -33,6 +33,7 @@
     "input.preview":"Preview",
     "input.text_aria":"Music score preview", 
     "input.loadfile":"Open a MusicXML file",
+    "input.import_failed":"Could not import the score. Check that the MusicXML file is valid and that the archive contains the score listed in its manifest.",
 
     "print_button_prec":"Previous page",
     "print_button_next":"Next page",

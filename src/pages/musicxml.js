@@ -34,11 +34,16 @@ class MusicXml extends React.Component {
     async handleclick(event)
     {
         event.preventDefault();
-        let ret = await eel.get_file_dialog ()();
-        console.log (ret);
-        let data = JSON.parse(ret);
-        console.log (data);
-        //for (let i = 0; i < ret.length; i++)
+        this.setState({importFailed: false});
+        let data;
+        try {
+          const ret = await eel.get_file_dialog()();
+          if (ret == null) return;
+          data = JSON.parse(ret);
+        } catch (error) {
+          this.setState({importFailed: true});
+          return;
+        }
         this.props.textcb(data);
         this.setState({txt: data});
     }
@@ -92,6 +97,9 @@ class MusicXml extends React.Component {
                 </div>
                 <input type="file" id="file" ref="fileUploader" accept='*.mxl' style={{display: "none"}} onChange={this.handlechangefile}/>
                 
+                {this.state.importFailed && (
+                  <p role="alert"><FormattedMessage id="input.import_failed" /></p>
+                )}
                 <h3>{this.props.intl.formatMessage({id:"input.preview"})}</h3>
                 <textarea readOnly aria-label={this.props.intl.formatMessage({id:"input.text_aria"})}
                   value={this.state.txt} 
